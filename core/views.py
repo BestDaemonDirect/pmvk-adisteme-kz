@@ -16,6 +16,13 @@ LANDING = "landing.html"
 
 # Landing and logout
 def landing(request: HttpRequest) -> HttpResponse:  
+    if request.session.get("id"):
+        teacher = TeacherProfile.objects.filter(user=request.user).first()
+
+        if teacher:
+            return redirect("dashboard-admin" if teacher.is_admin else "dashboard-teacher")
+
+
     if request.method.upper() == "POST":
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "").strip()
